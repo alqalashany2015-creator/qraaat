@@ -437,7 +437,7 @@ function startSpeechToText(qId) {
       statusEl.className = "status-text";
       statusEl.textContent = "جاري فحص الاتصال...";
       try {
-        const res = await callApi("__connection_check__", { interviewId: interviewId });
+        const res = await callApi("_connection_check_", { interviewId: interviewId });
         statusEl.className = "status-text status-ok";
         statusEl.textContent = "الاتصال ناجح (Schema v" + res.schemaVersion + ")";
       } catch (err) {
