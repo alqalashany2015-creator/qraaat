@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مقابلة خبراء علم القراءات</title>
+  <style>
+    :root {
+      --primary: #1b3a4b;
+      --accent: #188038;
+      --accent-soft: #e6f4ea;
+      --danger: #d93025;
+      --bg: #f7f5f0;
+      --card: #ffffff;
+      --border: #e2dfd7;
+      --text: #1f2933;
+      --muted: #6b7280;
+    }
+    * { box-sizing: border-box; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+    body { margin: 0; padding: 18px 18px 40px; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .container { max-width: 820px; margin: 0 auto; }
+
+    .header {
+      background: var(--card); padding: 20px 22px; border-radius: 16px;
+      border: 1px solid var(--border); margin-bottom: 18px;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;
+    }
+    .header h1 { margin: 0; font-size: 22px; color: var(--primary); width: 100%; text-align: center; }
+    .header h3 { margin: 0; font-size: 15px; font-weight: 600; color: var(--muted); width: 100%; text-align: center; }
+    .center-text { text-align: center; width: 100%; margin: 0; }
+    .badge { background: #edf2f7; color: var(--primary); padding: 5px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+
+    .card {
+      background: var(--card); padding: 20px 22px; border-radius: 16px;
+      border: 1px solid var(--border); margin-bottom: 18px;
+    }
+    .card h2 { margin: 0 0 14px; font-size: 17px; color: var(--primary); border-bottom: 1px solid #f0ede6; padding-bottom: 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: var(--text); }
+    input[type="text"], input[type="password"], input[type="url"], input[type="number"], input[type="date"], textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
+      font-size: 14px; background: #fff; color: var(--text);
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(27,58,75,0.12); }
+    textarea { min-height: 88px; resize: vertical; }
+
+    .consent-box {
+      display: flex; align-items: center; gap: 10px; background: #fef7e0;
+      border: 1px solid #fbbc04; padding: 12px 14px; border-radius: 10px; margin-top: 14px;
+    }
+    .consent-box input { width: 18px; height: 18px; cursor: pointer; }
+    .consent-box label { margin: 0; cursor: pointer; font-size: 14px; }
+
+    .section-header {
+      display: flex; align-items: center; gap: 12px; margin: 24px 0 12px;
+      padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    }
+    .section-letter {
+      width: 38px; height: 38px; border-radius: 10px; background: var(--primary); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; flex-shrink: 0;
+    }
+    .section-info h2 { margin: 0; font-size: 18px; color: var(--primary); }
+    .section-info span { font-size: 13px; color: var(--muted); }
+
+    .question-item {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px 20px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .question-top { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+    .q-num {
+      width: 30px; height: 30px; border-radius: 50%; background: var(--accent-soft); color: var(--accent);
+      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0;
+    }
+    .q-title { margin: 2px 0 0; font-size: 15.5px; font-weight: 700; color: var(--text); }
+
+    .question-footer {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 10px;
+    }
+    .audio-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .optional-tag { font-size: 12px; color: var(--muted); }
+
+    button {
+      border: none; border-radius: 999px; padding: 8px 16px; font-size: 13.5px; font-weight: 600;
+      cursor: pointer; transition: 0.15s; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-rec { background: var(--accent-soft); color: var(--accent); border: 1px solid #cce8d4; }
+    .btn-rec:hover:not(:disabled) { background: #d4edda; }
+    .btn-stop { background: var(--danger); color: #fff; }
+    .btn-upload {
+      background: #fff; color: var(--text); border: 1px solid var(--border);
+      border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600;
+      cursor: pointer; margin: 0; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-upload:hover { background: #f3f4f6; }
+    .btn-primary { background: var(--primary); color: #fff; border-radius: 10px; padding: 10px 18px; }
+    .btn-success {
+      background: var(--accent); color: #fff; border-radius: 12px;
+      padding: 16px 36px; font-size: 19px; font-weight: 700; min-width: 280px;
+      box-shadow: 0 3px 10px rgba(24, 128, 56, 0.25);
+    }
+    .btn-success:hover:not(:disabled) { background: #146c2e; transform: translateY(-1px); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px 18px; }
+    .btn-outline:hover:not(:disabled) { background: #f3f4f6; }
+
+    .status-text { font-size: 13px; color: var(--muted); }
+    .status-ok { color: var(--accent); font-weight: 600; }
+    .status-err { color: var(--danger); font-weight: 600; }
+    .actions-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+
+    .final-feedback {
+      text-align: center;
+      margin: 26px auto 10px;
+      padding: 10px;
+    }
+    .final-status {
+      font-size: 26px;
+      font-weight: 800;
+      text-align: center;
+      margin: 0 auto;
+    }
+    .result-box {
+      display: none; margin: 16px auto 0; padding: 16px 20px; border-radius: 12px;
+      background: var(--accent-soft); border: 1px solid #34a853; font-size: 16px;
+      text-align: center; max-width: 560px;
+    }
+    .result-box a { color: #137333; font-weight: 700; margin: 0 10px; }
+    audio { height: 34px; max-width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;">
+      
+      <span class="badge"> <span id="interviewIdLabel"></span></span>
+    </div>
+
+    <!-- إعدادات الاتصال (تظهر فقط عند فتح الملف خارج Google Apps Script) -->
+    <div class="card" id="connectionCard" style="display: none;">
+      <h2>إعدادات الاتصال بتطبيق الويب (doPost)</h2>
+      <div class="grid">
+        <div>
+          <label for="webAppUrl">رابط تطبيق الويب (Web App URL)</label>
+          <input type="url" id="webAppUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <div>
+          <label for="sharedSecret">كلمة السر (SHARED_SECRET)</label>
+          <input type="password" id="sharedSecret" placeholder="أدخل قيمة SHARED_SECRET" />
+        </div>
+      </div>
+      <div class="actions-bar" style="margin-top: 12px;">
+        <button type="button" class="btn-outline" onclick="checkConnection()">فحص الاتصال</button>
+        <span id="connStatus" class="status-text"></span>
+      </div>
+    </div>
+
+<!-- تعليمات -->
+     
+<div class="container">
+    <div class="header" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;">
+      <h1 class="center-text" style="text-align: center; width: 100%; margin: 0;">مقابلة خبراء علم القراءات</h1>
+      <h3 class="center-text" style="text-align: center; width: 100%; margin: 0;">لأجل تصميم نظام خبير إلكتروني يعتمد على الذكاء الاصطناعي في البحث </h3>
+    </div>
+
+
+<div class="container">
+    <div class="header" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;">
+   <h3 class="Right-text" style="text-align: Right; width: 100%; margin: 0;">صاحب الفضيلة / </h3>
+<h3>السلام عليكم ورحمة الله وبركاته،</h3>
+<h3 class="Right-text" style="text-align: Right; width: 100%; margin: 0;">يقوم الباحث بإعداد رسالة دكتوراه عن إفادة الباحثين وأعضاء هيئة التدريس من المصادر الإلكترونية المتخصصة في علوم القرآن الكريم والقراءات، ومراعاة ذلك عند تصميم نظام خبير يخدم الباحثين في هذا المجال. ولذلك يرجى التكرم بإبداء وجهة نظركم بالإجابة عن أسئلة هذا الاستبيان، لما لها من أهمية كبيرة في تحقيق أهداف الدراسة.</h3>
+<h3 class="Right-text" style="text-align: Right; width: 100%; margin: 0;">يُرجى التكرم بملاحظة ما يلي:</h3>
+<h3 class="Right-text" style="text-align: Right; width: 100%; margin: 0;">• البيانات التي ستُدلون بها تُعامل بسرية تامة، ولن تُستخدم إلا لأغراض البحث العلمي.</h3>
+    </div>
+
+<div class="header" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;">
+      <h3 class="center-text" style="text-align: center; width: 100%; margin: 0;">مع خالص الشكر والتقدير لحسن تعاونكم  </h3>
+      <h3 class="center-text" style="text-align: center; width: 100%; margin: 0;">الباحث: أحمد محمد محمد القلشاني   </h3>
+      <h3 class="center-text" style="text-align: center; width: 100%; margin: 0;">البريد الإلكتروني: alqalashany2015@gmail.com | الهاتف: 01008426382 </h3>
+    </div>
+     
+
+
+    <!-- بيانات المشارك -->
+    <div class="card">
+      <h2>بيانات المشارك</h2>
+      <div class="grid">
+        <div>
+          <label for="name">الاسم</label>
+          <input type="text" id="name" placeholder="اسم الخبير / المشارك" required />
+        </div>
+        <div>
+          <label for="jobTitle">الوظيفة</label>
+          <input type="text" id="jobTitle" placeholder="المسمى الوظيفي" />
+        </div>
+        <div>
+          <label for="academicDegree">الدرجة العلمية</label>
+          <input type="text" id="academicDegree" placeholder="إجازة في القراءات بأسانيدها المتصلة / ماجستير / دكتوراه" />
+        </div>
+        <div>
+          <label for="specialty">التخصص الدقيق</label>
+          <input type="text" id="specialty" placeholder="التخصص الدقيق" />
+        </div>
+        <div>
+          <label for="experienceYears">سنوات الخبرة</label>
+          <input type="number" id="experienceYears" min="0" step="1" value="0" />
+        </div>
+        <div>
+          <label for="interviewDate">تاريخ المقابلة</label>
+          <input type="date" id="interviewDate" />
+        </div>
+      </div>
+
+      <div class="consent-box">
+        <input type="checkbox" id="consent" />
+        <label for="consent">أوافق على تسجيل المقابلة صوتياً وحفظ البيانات لأغراض البحث العلمي (إلزامي للحفظ)</label>
+      </div>
+    </div>
+
+    <!-- الأقسام والأسئلة الجاهزة -->
+    <div id="sectionsContainer"></div>
+
+    <!-- ملاحظات الباحث والحفظ -->
+    <div class="card">
+      <h2>ملاحظات الباحث وحفظ المقابلة</h2>
+      <label for="notes">ملاحظات عامة</label>
+      <textarea id="notes" placeholder="فضلا اكتب أي ملاحظات إضافية حول المقابلة..."></textarea>
+
+      <div class="actions-bar" style="margin-top: 20px;">
+        <button type="button" class="btn-outline" onclick="resetInterview()">مقابلة جديدة</button>
+        <button type="button" id="saveBtn" class="btn-success" onclick="saveInterview()">حفظ المقابلة  </button>
+      </div>
+    </div>
+
+    <!-- رسالة نتيجة الحفظ في منتصف آخر الصفحة -->
+    <div class="final-feedback">
+      <div id="saveStatus" class="final-status"></div>
+      <div id="resultBox" class="result-box"></div>
+    </div>
+  </div>
+
+  <script>
+    const INTERVIEW_SECTIONS = [
+      {
+        letter: "أ",
+        title: "البنية المعرفية للعلم",
+        questions: [
+          { id: "a1", num: 1, text: "كيف تصنف مجالات علم القراءات (القراءات والروايات والطرق، الأصول والفرش، التوجيه، الرسم، الضبط، التجويد، الأسانيد) وما العلاقة بينها؟" },
+          { id: "a2", num: 2, text: "ما الفروق المنهجية بين القراءات المتواترة والشاذة، وكيف ينبغي أن يتعامل النظام مع كل منهما؟" },
+          { id: "a3", num: 3, text: "ما الأسماء والمصطلحات المترادفة أو المختلفة في كتابتها لعلماء القراءة والرواة والطرق، وكيف نوحدها في النظام؟" },
+          { id: "a4", num: 4, text: "ما أبرز الأخطاء الشائعة في نسبة القراءات إلى أصحابها أو في فهم مصطلحاتها؟" }
+        ]
+      },
+      {
+        letter: "ب",
+        title: "المصادر والمرجعية",
+        questions: [
+          { id: "b1", num: 1, text: "ما المصادر الأصلية المعتمدة في كل مجال من مجالات القراءات، وما ترتيبها عندك من حيث الثقة؟" },
+          { id: "b2", num: 2, text: "ما معايير الحكم على صلاحية النسخة الإلكترونية (المحقق، الطبعة، الجهة الناشرة)؟" },
+          { id: "b3", num: 3, text: "ما المواقع والقواعد الإلكترونية التي ترى أنها موثوقة، وما التي تحذر من الاعتماد عليها؟" },
+          { id: "b4", num: 4, text: "هل توجد مصادر ينبغي استبعادها من النظام مطلقاً أو الاحتياط في عرضها؟" }
+        ]
+      },
+      {
+        letter: "ج",
+        title: "طريقة عمل الخبير (قواعد الاستدلال)",
+        questions: [
+          { id: "c1", num: 1, text: "عند سؤالك عن قراءة آية معينة، ما الخطوات التي تتبعها للوصول إلى الجواب الدقيق؟" },
+          { id: "c2", num: 2, text: "كيف تتحقق من صحة نسبة قراءة معينة، وما الذي تراجعه قبل الجزم؟" },
+          { id: "c3", num: 3, text: "كيف تتصرف عند تعارض المصادر في نسبة وجه من أوجه القراءة؟" },
+          { id: "c4", num: 4, text: "متى تحيل السائل إلى متخصص آخر أو تتوقف عن الجزم؟" }
+        ]
+      },
+      {
+        letter: "د",
+        title: "أنماط الأسئلة والاحتياجات",
+        questions: [
+          { id: "d1", num: 1, text: "ما أكثر الأسئلة التي يوجهها إليك الباحثون والطلاب في علم القراءات؟" },
+          { id: "d2", num: 2, text: "ما الأسئلة التي يصعب على الباحث الوصول إلى إجابتها بالبحث الإلكتروني الحالي؟" },
+          { id: "d3", num: 3, text: "ما الذي ينبغي أن يقدمه النظام للباحث المبتدئ، وما الذي ينبغي أن يقدمه للمتخصص المتقدم؟" }
+        ]
+      },
+      {
+        letter: "هـ",
+        title: "الحدود والضوابط الشرعية والعلمية",
+        questions: [
+          { id: "e1", num: 1, text: "ما الضوابط الواجب مراعاتها في نظام يتعامل مع نصوص القرآن والقراءات؟" },
+          { id: "e2", num: 2, text: "ما الحالات التي يجب أن لا يجيب فيها النظام آلياً وأن يحيل إلى المتخصص؟" },
+          { id: "e3", num: 3, text: "كيف ترى دور الذكاء الاصطناعي في هذا المجال، وما حدوده المقبولة؟" }
+        ]
+      },
+      {
+        letter: "و",
+        title: "التقييم",
+        questions: [
+          { id: "f1", num: 1, text: "ما معايير الحكم على جودة النظام (الدقة، الاكتمال، سهولة الاستخدام)؟" },
+          { id: "f2", num: 2, text: "هل تقبل أن تراجع عينة من مخرجات النظام وتقيمها بعد بنائه؟" }
+        ]
+      }
+    ];
+
+    const isAppsScriptEnv = typeof google !== "undefined" && google.script && google.script.run;
+    const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    let interviewId = "";
+    const questionsState = {};
+    function generateInterviewId() {
+      const rand = Math.random().toString(36).substring(2, 8);
+      return "INT_" + Date.now() + "_" + rand;
+    }
+
+    function renderSections() {
+      const container = document.getElementById("sectionsContainer");
+      container.innerHTML = "";
+
+      INTERVIEW_SECTIONS.forEach((sec) => {
+        const secHeader = document.createElement("div");
+        secHeader.className = "section-header";
+        secHeader.innerHTML = `
+          <div class="section-letter">${sec.letter}</div>
+          <div class="section-info">
+            <h2>${sec.title}</h2>
+            <span>${sec.questions.length} أسئلة</span>
+          </div>
+        `;
+        container.appendChild(secHeader);
+
+        sec.questions.forEach((q) => {
+        questionsState[q.id] = { recorder: null, recognition: null, isRecording: false, chunks: [], stream: null, fileId: "", fileUrl: "", title: q.text };
+          const qCard = document.createElement("div");
+          qCard.className = "question-item";
+          qCard.innerHTML = `
+            <div class="question-top">
+              <div class="q-num">${q.num}</div>
+              <p class="q-title">${q.text}</p>
+            </div>
+            <textarea id="text_${q.id}" placeholder="فضلاً اكتب الإجابة هنا، أو استخدم المايك للتسجيل..."></textarea>
+            <div class="question-footer">
+              <div class="audio-controls">
+              
+                <button type="button" id="recBtn_${q.id}" class="btn-rec" onclick="startRecording('${q.id}')">🎙️ ابدأ التسجيل</button>
+                <button type="button" id="stopBtn_${q.id}" class="btn-stop" onclick="stopRecording('${q.id}')" disabled>⏹️ إيقاف ورفع</button>
+                <label class="btn-upload">
+                  📁 رفع ملف صوتي
+                  <input type="file" accept="audio/*" style="display:none;" onchange="handleAudioFile('${q.id}', this)" />
+                </label>
+                <audio id="player_${q.id}" controls style="display:none;"></audio>
+                <span id="audioStatus_${q.id}" class="status-text"></span>
+              </div>
+              <span class="optional-tag">......</span>
+            </div>
+          `;
+          container.appendChild(qCard);
+        });
+      });
+    }
+
+    function init() {
+      interviewId = generateInterviewId();
+      document.getElementById("interviewIdLabel").textContent = interviewId;
+      document.getElementById("interviewDate").value = new Date().toISOString().slice(0, 10);
+
+      if (!isAppsScriptEnv) {
+        document.getElementById("connectionCard").style.display = "block";
+        document.getElementById("webAppUrl").value = localStorage.getItem("gas_webAppUrl") || "";
+        document.getElementById("sharedSecret").value = localStorage.getItem("gas_sharedSecret") || "";
+      }
+
+      renderSections();
+    }
+function startSpeechToText(qId) {
+  if (!SpeechRecognitionAPI) return;
+  const state = questionsState[qId];
+  const textarea = document.getElementById("text_" + qId);
+  const baseText = textarea.value.trim();
+  let finalTranscript = "";
+
+  try {
+    const recognition = new SpeechRecognitionAPI();
+    recognition.lang = "ar-SA";
+    recognition.continuous = true;
+    recognition.interimResults = true;
+
+    recognition.onresult = (event) => {
+      let interim = "";
+      let finalized = "";
+      for (let i = 0; i < event.results.length; i++) {
+        const transcript = event.results[i][0].transcript;
+        if (event.results[i].isFinal) finalized += transcript + " ";
+        else interim += transcript;
+      }
+      finalTranscript = finalized;
+      const combined = (finalTranscript + interim).trim();
+      textarea.value = baseText ? (combined ? baseText + "\n" + combined : baseText) : combined;
+    };
+
+    recognition.onend = () => {
+      if (state.isRecording) {
+        try { recognition.start(); } catch (e) {}
+      }
+    };
+
+    recognition.onerror = () => {};
+    recognition.start();
+    state.recognition = recognition;
+  } catch (e) {}
+}
+    async function callApi(action, payload) {
+      if (isAppsScriptEnv) {
+        return new Promise((resolve, reject) => {
+          const runner = google.script.run
+            .withSuccessHandler(resolve)
+            .withFailureHandler((err) => reject(new Error(err && err.message ? err.message : String(err))));
+          if (action === "uploadAudio") runner.uiUploadAudio(payload);
+          else if (action === "saveInterview") runner.uiSaveInterview(payload);
+          else reject(new Error("Unsupported action"));
+        });
+      }
+
+      const url = document.getElementById("webAppUrl").value.trim();
+      const secret = document.getElementById("sharedSecret").value.trim();
+      if (!url || !secret) throw new Error("يرجى إدخال رابط تطبيق الويب وكلمة السر أولاً.");
+
+      localStorage.setItem("gas_webAppUrl", url);
+      localStorage.setItem("gas_sharedSecret", secret);
+
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(Object.assign({}, payload, { action: action, secret: secret }))
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "حدث خطأ غير معروف من الخادم");
+      return data;
+    }
+
+    async function checkConnection() {
+      const statusEl = document.getElementById("connStatus");
+      statusEl.className = "status-text";
+      statusEl.textContent = "جاري فحص الاتصال...";
+      try {
+        const res = await callApi("__connection_check__", { interviewId: interviewId });
+        statusEl.className = "status-text status-ok";
+        statusEl.textContent = "الاتصال ناجح (Schema v" + res.schemaVersion + ")";
+      } catch (err) {
+        statusEl.className = "status-text status-err";
+        statusEl.textContent = "فشل الاتصال: " + err.message;
+      }
+    }
+
+    async function startRecording(qId) {
+      const statusEl = document.getElementById("audioStatus_" + qId);
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const state = questionsState[qId];
+        state.stream = stream;
+        state.chunks = [];
+        state.isRecording = true;
+        const mimeType = MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm" : "";
+        const recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+        state.recorder = recorder;
+
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) state.chunks.push(e.data);
+        };
+
+        recorder.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          const blob = new Blob(state.chunks, { type: recorder.mimeType || "audio/webm" });
+          const player = document.getElementById("player_" + qId);
+          player.src = URL.createObjectURL(blob);
+          player.style.display = "inline-block";
+          uploadBlob(qId, blob, recorder.mimeType || "audio/webm");
+        };
+
+        recorder.start();
+        startSpeechToText(qId);
+        document.getElementById("recBtn_" + qId).disabled = true;
+        document.getElementById("stopBtn_" + qId).disabled = false;
+        statusEl.className = "status-text status-err";
+        statusEl.textContent = "جاري التسجيل...";
+      } catch (err) {
+        statusEl.className = "status-text status-err";
+        statusEl.textContent = "تعذر الوصول للميكروفون (" + err.message + ") — استخدم زر رفع ملف صوتي";
+      }
+    }
+
+function stopRecording(qId) {
+  const state = questionsState[qId];
+  if (state) {
+    state.isRecording = false;
+    if (state.recognition) {
+      try { state.recognition.stop(); } catch (e) {}
+      state.recognition = null;
+    }
+    if (state.recorder && state.recorder.state !== "inactive") {
+      state.recorder.stop();
+    }
+  }
+  document.getElementById("recBtn_" + qId).disabled = false;
+  document.getElementById("stopBtn_" + qId).disabled = true;
+}
+
+    function handleAudioFile(qId, input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const player = document.getElementById("player_" + qId);
+      player.src = URL.createObjectURL(file);
+      player.style.display = "inline-block";
+      uploadBlob(qId, file, file.type || "audio/webm");
+    }
+
+    function uploadBlob(qId, blob, mimeType) {
+      const statusEl = document.getElementById("audioStatus_" + qId);
+      statusEl.className = "status-text";
+      statusEl.textContent = "جاري رفع التسجيل إلى Drive...";
+
+      const reader = new FileReader();
+      reader.onloadend = async () => {
+        const base64 = String(reader.result || "").split(",")[1] || "";
+        if (base64.length > 23000000) {
+          statusEl.className = "status-text status-err";
+          statusEl.textContent = "حجم التسجيل أكبر من الحد المسموح.";
+          return;
+        }
+        try {
+          const res = await callApi("uploadAudio", {
+            interviewId: interviewId,
+            questionId: qId,
+            mimeType: mimeType,
+            base64: base64
+          });
+          questionsState[qId].fileId = res.fileId;
+          questionsState[qId].fileUrl = res.fileUrl;
+          statusEl.className = "status-text status-ok";
+          statusEl.innerHTML = 'تم الرفع (<a href="' + res.fileUrl + '" target="_blank">فتح الملف</a>)';
+        } catch (err) {
+          statusEl.className = "status-text status-err";
+          statusEl.textContent = "خطأ أثناء الرفع: " + err.message;
+        }
+      };
+      reader.readAsDataURL(blob);
+    }
+
+    async function saveInterview() {
+      const statusEl = document.getElementById("saveStatus");
+      const resultBox = document.getElementById("resultBox");
+      resultBox.style.display = "none";
+
+      if (!document.getElementById("consent").checked) {
+        statusEl.className = "final-status status-err";
+        statusEl.textContent = "يجب تفعيل خيار موافقة التسجيل أولاً.";
+        return;
+      }
+
+      const name = document.getElementById("name").value.trim();
+      if (!name) {
+        statusEl.className = "final-status status-err";
+        statusEl.textContent = "يرجى إدخال اسم المشارك.";
+        return;
+      }
+
+      const answers = {};
+      Object.keys(questionsState).forEach((qId) => {
+        const text = (document.getElementById("text_" + qId)?.value || "").trim();
+        const st = questionsState[qId];
+        if (text || st.fileUrl) {
+          answers[qId] = {
+            question: st.title,
+            text: text,
+            audioFileId: st.fileId || "",
+            audioFileUrl: st.fileUrl || ""
+          };
+        }
+      });
+
+      const payload = {
+        interviewId: interviewId,
+        consent: true,
+        notes: document.getElementById("notes").value.trim(),
+        participant: {
+          name: name,
+          jobTitle: document.getElementById("jobTitle").value.trim(),
+          academicDegree: document.getElementById("academicDegree").value.trim(),
+          specialty: document.getElementById("specialty").value.trim(),
+          experienceYears: Number(document.getElementById("experienceYears").value || 0),
+          interviewDate: document.getElementById("interviewDate").value
+        },
+        answers: answers
+      };
+
+      const saveBtn = document.getElementById("saveBtn");
+      saveBtn.disabled = true;
+      statusEl.className = "final-status";
+      statusEl.style.color = "var(--muted)";
+      statusEl.textContent = "جاري حفظ المقابلة...";
+
+      try {
+        const res = await callApi("saveInterview", payload);
+        saveBtn.disabled = false;
+        statusEl.className = "final-status status-ok";
+        statusEl.style.color = "";
+        statusEl.textContent = "تم حفظ المقابلة بنجاح!";
+        resultBox.style.display = "block";
+        
+      } catch (err) {
+        saveBtn.disabled = false;
+        statusEl.className = "final-status status-err";
+        statusEl.style.color = "";
+        statusEl.textContent = "خطأ أثناء الحفظ: " + err.message;
+      }
+    }
+
+    function resetInterview() {
+      document.getElementById("name").value = "";
+      document.getElementById("jobTitle").value = "";
+      document.getElementById("academicDegree").value = "";
+      document.getElementById("specialty").value = "";
+      document.getElementById("experienceYears").value = "0";
+      document.getElementById("consent").checked = false;
+      document.getElementById("notes").value = "";
+      document.getElementById("saveStatus").textContent = "";
+      document.getElementById("resultBox").style.display = "none";
+      init();
+    }
+
+    init();
+  </script>
+</body>
+</html>
